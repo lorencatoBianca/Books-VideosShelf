@@ -1,0 +1,57 @@
+components:
+  schemas:
+    Books:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+          example: "Book Title"
+        originalTitle:
+          type: string
+          example: "Book Original Title"
+        authors:
+          type: array
+          items:
+            type: string
+            example: "Author Name"
+        publisher:
+          type: string
+          example: "Publisher Name"
+        category:
+          type: string
+          example: "Category Name"
+        nationality:
+          type: string
+          example: "Nationality Name"
+        totalPage:
+          type: number
+          example: 123
+        synopsis:
+          type: string
+          example: "Book Synopsis"
+        coverUrl:
+          type: string
+          example: "Book Cover URL"
+        publicationDate:
+          type: string
+          format: date
+          example: "2022-01-01"
+        
+        
+
+  responses:
+    NotFound:
+      description: Not found
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              message:
+                type: string
+                example: "Not found"
+    Unauthorized:
+      description: Invalid or missing token

@@ -2,6 +2,9 @@ import express, { Request, Response } from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import { connectDB } from './database/conection';
+import swaggerUi from 'swagger-ui-express';
+import { swaggerSpec } from './docs/swagger';
+
 
 dotenv.config();
 
@@ -12,6 +15,9 @@ connectDB();
 
 app.use(cors());
 app.use(express.json());
+
+import booksRoutes from './routes/booksRoutes';
+app.use('/api', booksRoutes);
 
 // Placeholder endpoints
 app.get('/api/books/:id', (req: Request, res: Response) => {
@@ -36,4 +42,10 @@ app.get('/api/videos/:id', (req: Request, res: Response) => {
 
 app.listen(port, () => {
   console.log(`Backend server listening at http://localhost:${port}`);
+});
+
+app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+
+app.get('/docs.json', (req, res) => {
+  res.json(swaggerSpec);
 });
