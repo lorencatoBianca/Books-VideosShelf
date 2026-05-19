@@ -1,47 +1,176 @@
-components:
-  schemas:
-    Books:
-      type: object
-      properties:
-        id:
-          type: string
-          format: uuid
-        title:
-          type: string
-          example: "Book Title"
-        originalTitle:
-          type: string
-          example: "Book Original Title"
-        authors:
+openapi: 3.0.0
+info:
+  title: placeholder
+  version: 0.0.1
+components :
+  schemas :
+    Books :
+      type : object
+      properties :
+        id :
+          type : string
+          format : uuid
+        title :
+          type : string
+          example : "Book Title - Like Orgulho e Preconceito"
+        originalTitle :
+          type : string
+          example : "Book Original Title - Example ride and Prejudice"
+        authors :
           type: array
-          items:
-            type: string
-            example: "Author Name"
-        publisher:
-          type: string
-          example: "Publisher Name"
-        category:
-          type: string
-          example: "Category Name"
-        nationality:
-          type: string
-          example: "Nationality Name"
-        totalPage:
-          type: number
-          example: 123
-        synopsis:
-          type: string
-          example: "Book Synopsis"
-        coverUrl:
-          type: string
-          example: "Book Cover URL"
-        publicationDate:
-          type: string
-          format: date
-          example: "2022-01-01"
-        
-        
-
+          items :
+            type : string
+            example : "Author Name - Example Jane Austen"
+        publisher :
+          type : string
+          example : "Publisher Name - Penguin"
+        category :
+          type : string
+          example : "Category Name - Novel"
+        nationality :
+          type : string
+          example : "Nationality Name - British"
+        totalPage :
+          type : number
+          example : 307
+        synopsis :
+          type : string
+          example : "Book Synopsis"
+        coverUrl :
+          type : string
+          example : "Book Cover URL"
+        publicationDate :
+          type : string
+          format : date
+          example : "1813"
+    BookStatus:
+      type: string
+      enum:
+        - "Currently reading"
+        - "Read"
+        - "TBR"
+        - "DNF"
+        - "Listening to"
+        - "On hold"
+      description: >
+        Status of the book:
+        - `Currently reading` (IN_PROGRESS)
+        - `Read` (READ)
+        - `TBR` (WANT_TO_READ)
+        - `DNF` (ABANDONED)
+        - `Listening to` (LISTENING_TO)
+        - `On hold` (ON_HOLD)
+    Categories :
+      type : object
+      properties :
+        id :
+          type : string
+          format : uuid    
+        category :
+          type : string
+          example : "Category of the book - Example Horror"
+    Publishers : 
+      type : object
+      properties : 
+        id : 
+          type : string
+          format : uuid
+        category : 
+          type : string
+          example : "Publisher of the book - Like Penguin " 
+    Authors :
+      type : object
+      properties : 
+        id :
+          type : string
+          format : uuid
+        name :
+          type : string
+          example : "The author's name - Like Jane Austen"
+        lifespan : 
+          type : string
+          example : "Year of born and death  - Example 1775 - 1817"
+        genere :
+          type : string
+          example : "Author's genere - Like woman"
+        nationality :
+          type : string
+          example : "Author's nationality - Example British"
+    Users : 
+      type : object
+      properties : 
+        id :
+          type : string
+          format : uuid
+        name :
+          type : string
+          example : "The user's name - Like S/N"
+        age : 
+          type : number
+          example : 30
+        genere :
+          type : string
+          example : "User's genere - Woman"
+        email :
+          type : string
+          example : "User's email - you@email.com"
+        active : 
+          type : boolean
+          example : true
+        created_at :
+          type : string
+          format : date
+          example : "1999-12-12"
+        updated_at :
+          type : string
+          format : date
+          example : "2000-01-01"
+    UsersBooks : 
+      type : object
+      properties : 
+        id :
+          type : string
+          format : uuid
+        bookID :
+          type : string
+          example : "The book id - jwueu322"
+        status:
+          $ref: '#/components/schemas/BookStatus'
+        currentPage : 
+          type : number
+          example : 130
+        progress :
+          type : number
+          example : 20
+        start_date :
+          type : string
+          format : date
+          example : "2000-01-02"
+        end_date : 
+          type : string
+          format : date
+          example : "2000-01-03"
+        rating :
+          type : number
+          example : 4.5
+        favorite :
+          type : boolean
+          example : false
+        yearPurchased :
+          type : number
+          example : 2000
+        monthPurchased :
+          type : number
+          example : 01
+        reread : 
+          type : boolean
+          example : false
+        bookType :
+          type : string
+          example : "The type - Like book, ebook , audiobook"
+        collectionOrClub :
+          type : string
+          example : "Is it a series or a club? - Tag Club"
   responses:
     NotFound:
       description: Not found
